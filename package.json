@@ -1,0 +1,20 @@
+{
+  "name": "creekbay-builder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "风起溪湾，浏览器里的山城建造沙盘",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node src/verify-layout.mjs && node src/verify-joints.mjs && node src/verify-clusters.mjs && node src/verify-highland.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

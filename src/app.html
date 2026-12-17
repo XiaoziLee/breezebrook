@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN" data-slot="story">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>风起溪湾 · 林地造屋</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 4 2 10l6 6m-6-6h11c5 0 8 2 8 9"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="m16 4 6 6-6 6m6-6H11c-5 0-8 2-8 9"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.5 12c5.5-9.3 15.5-9.3 21 0-5.5 9.3-15.5 9.3-21 0Z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M9 3H4v5m16 0V3h-5M4 16v5h5m6 0h5v-5M8 12l4-4 4 4v4H8Z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M3 15v5h18v-5"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M9 9a3.1 3.1 0 1 1 4.8 2.7Q12 12.6 12 14m0 3v.1"/></symbol>
+<symbol id="i-duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15H3V6a3 3 0 0 1 3-3h9v1"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M21 4v6h-6m6 0a9 9 0 1 0-2 8"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M5 9l-3 3 3 3m14-6 3 3-3 3M9 5l3-3 3 3M9 19l3 3 3-3"/></symbol>
+<symbol id="i-height" viewBox="0 0 24 24"><path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6M4 4l5 5m11 11-5-5"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15-1 6 6-1L21 8l-5-5zM13 6l5 5"/></symbol>
+</defs></svg>
+<main id="stage" aria-label="自由建造草场">
+  <canvas id="viewport"></canvas>
+  <svg id="guides" aria-hidden="true"><path id="shadowLine"/><path id="selectionLine"/><path id="editLine"/><path id="brush"/></svg>
+  <div id="handles"></div><output id="measure" hidden></output>
+</main>
+<header>
+  <div class="left">
+    <button id="openMenu" class="title" aria-expanded="false" title="切换场景、导入和保存">
+      <svg class="logo" viewBox="0 0 44 44"><path fill="#fffce8" stroke="none" d="m1 25 13-12 13 12h-3v14h-8v-9h-5v9H4V25Zm30 13v-5h-5l3-6h4l-7-7 3-6h-3L33 1l7 14h-3l5 10h-4l5 9h-8v4Z"/><circle cx="11" cy="6" r="4.3" fill="#ffcb73" stroke="none"/></svg>
+      <span>林地造屋</span><svg><use href="#i-more"/></svg>
+    </button>
+    <button id="blank" class="paper"><svg><use href="#i-plus"/></svg>新空地</button>
+  </div>
+  <div class="right">
+    <div class="paper tools">
+      <button id="undo" title="撤销 ⌘Z" aria-label="撤销"><svg><use href="#i-undo"/></svg></button>
+      <button id="redo" title="重做 ⇧⌘Z" aria-label="重做"><svg><use href="#i-redo"/></svg></button>
+    </div>
+    <div class="paper tools">
+      <button id="reset" title="回到起点" aria-label="回到起点"><svg><use href="#i-reset"/></svg></button>
+      <button id="mapBtn" title="小地图" aria-label="小地图"><svg><use href="#i-map"/></svg></button>
+      <button id="skyBtn" title="光照与时刻" aria-label="光照与时刻" aria-expanded="false"><svg><use href="#i-sun"/></svg></button>
+      <button id="help" title="操作说明" aria-label="操作说明"><svg><use href="#i-info"/></svg></button>
+    </div>
+    <button id="eye" class="paper" title="隐藏界面 H" aria-label="隐藏界面"><svg><use href="#i-eye"/></svg></button>
+  </div>
+</header>
+<nav id="tour" class="paper" aria-label="溪湾镇观景位置" hidden>
+  <button data-look="town">全镇</button><button data-look="square">集市</button>
+  <button data-look="quay">河岸</button><button data-look="keep">北堡</button>
+  <button data-look="gate">城门</button>
+  <button data-look="map">俯视</button><button data-look="dusk">灯市</button>
+</nav>
+<div id="menu" class="paper" hidden>
+  <button id="backHome" hidden>回到林地造屋<span>原存档</span></button>
+  <button id="visitFilm">风起溪湾<span>影片里的山城 ↗</span></button>
+  <button id="visitHill">溪湾山城<span>台地与坡街 ↗</span></button>
+  <button id="visitTown">溪湾镇<span>独立存档 ↗</span></button>
+  <small>切换场地</small>
+  <button data-world="prairie">晴川原野<span>开阔草场</span></button>
+  <button data-world="empty">空白草场<span>从零开始</span></button>
+  <button data-world="brook">溪边村落<span>小桥与庭院</span></button>
+  <button data-world="fort">湖畔城堡<span>高墙与圆塔</span></button>
+  <hr>
+  <button id="export"><svg><use href="#i-save"/></svg>保存场景文件</button>
+  <button id="import"><svg><use href="#i-save" transform="rotate(180 12 12)"/></svg>打开场景文件</button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+</div>
+<aside id="skyPanel" class="paper" hidden>
+  <label for="hour"><b>日照时刻</b><output id="timeLabel"></output></label>
+  <input type="range" id="hour" min="6" max="19.5" step=".05">
+  <div><button data-hour="7.5">清晨</button><button data-hour="12.25">正午</button><button data-hour="17.5">夕照</button><button data-hour="19.5">薄暮</button></div>
+  <section class="effects"><label>风吹草木、水纹与炊烟<input type="checkbox" id="motion"></label>
+  <label>近景树木自动避让<input type="checkbox" id="cutaway"></label></section>
+</aside>
+<aside id="mapPanel" class="paper">
+  <canvas id="mini" width="400" height="400" aria-label="点击或拖动小地图到达任意位置"></canvas>
+  <button id="overview" title="查看整个场地"><svg><use href="#i-fit"/></svg><span>全场 256 米</span></button>
+</aside>
+<div id="zoom" class="paper tools">
+  <button id="near" aria-label="拉近" title="拉近"><svg><use href="#i-plus"/></svg></button>
+  <button id="far" aria-label="拉远" title="拉远"><svg><use href="#i-minus"/></svg></button>
+</div>
+<footer>
+  <div id="tip" role="status">选工具，在草地上拖出第一栋房子</div>
+  <div id="bar" class="paper" hidden></div>
+  <div id="shelf" class="paper" aria-label="建造工具"></div>
+</footer>
+<dialog>
+  <button id="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+  <h2>在草场上自由建造</h2>
+  <p><b>在空地上画</b>选房屋后可以点击放置或拖出占地，选圆塔后从圆心向外拖。墙、路、水和花丛可以手绘，按住 Shift 画直线。拖动树木工具可连续种树。</p>
+  <p><b>地形</b>从中心向外拖出山丘，在下方选择台地或整平，调节高度和半径。再次选地形，点山丘中心的标记继续修改。陡坡上的小路会自动铺出台阶。</p>
+  <p><b>建筑样式</b>在房屋面板选择屋顶和立面。将不同角度的房屋部分重叠，两侧屋瓦和屋脊会沿交线收口。</p>
+  <p><b>修改已有物件</b>用选取工具拖动物件，拉边点改尺寸，拉上方箭头改层数，拉弧形箭头旋转，也可在下方直接输入角度。同层同坡度的房屋靠近时自动对齐，按住 Alt 可临时关闭。点「细节」可换门窗颜色、调整爬藤或开关花箱、烟囱和老虎窗。选中一笔曲线后可以移动节点、拉动小加号插入节点，或双击中间节点删除。</p>
+  <p><b>移动镜头</b>空地上左键拖动旋转，右键或空格加拖动平移，滚轮缩放。触屏用双指缩放和平移。点击小地图跳转，点「全场」看整张地图。</p>
+  <p><b>光照</b>点右上方的太阳，拖动时间条改变太阳角度、光色与影长。入夜后窗户和路灯亮起。可以暂停风吹草木、水纹、炊烟和萤火，也可以关闭近景树木避让。</p>
+  <p><b>继续创作</b>左上角可换场地、导出或打开场景。新建空地和删除可以撤销。按 Esc 返回选取，R 旋转，Delete 删除，H 隐藏界面，Ctrl 或 ⌘ 加 Z 撤销。</p>
+  <button id="got">开始建造</button>
+</dialog>
+<div id="opening" role="status">正在铺开草场…</div>
+<p id="fatal" hidden>此场景需要 WebGL 2，请在支持硬件加速的浏览器中打开</p>
+<script type="module" src="./scene.js"></script>
+</body></html>
