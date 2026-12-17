@@ -1,37 +1,37 @@
 <h1 align="center">Breezebrook · 风起溪湾</h1>
 
-<p align="center"><em>Draw a path. Build a world.</em></p>
+<p align="center">画一条小路，过河搭桥，穿墙开门</p>
 
 <p align="center">
-  <a href="https://xiaozilee.github.io/breezebrook/"><strong>在线试玩 · Play now</strong></a>
+  <a href="https://xiaozilee.github.io/breezebrook/"><strong>在线试玩</strong></a>
+  · <a href="#三笔造一座桥和一道门">建造演示</a>
   · <a href="https://github.com/XiaoziLee/breezebrook/archive/refs/heads/master.zip">下载 ZIP</a>
-  · <a href="#三笔造一座桥和一道门">动手建造</a>
-  · <a href="#一条路如何变成一座桥">实现原理</a>
   · <a href="#english">English</a>
 </p>
 
-**想架一座桥，先选「小路」。** 从岸边起笔，停在水里，路的尽头是一段栈桥。拖到对岸，木板就拱起一道弧线，连通两岸。让路再穿过一面石墙，墙上就会留出一道门。
+[![风起溪湾全景，木桥连着河岸集市，石阶通向山顶的塔群。点击进入这座山城](docs/images/breezebrook.jpg)](https://xiaozilee.github.io/breezebrook/)
+
+**点上图，接着盖这座山城。** 在手机或电脑上打开网页，就能改动图里的 31 栋房屋和 16 座塔。也可以去[晴川原野](https://xiaozilee.github.io/breezebrook/#home)，从一条河开始。
 
 我和 AI 用 Three.js 做了这个网页建造沙盘，模仿了 Pounce Light 开发的[《林间小世界》（Tiny Glade）](https://store.steampowered.com/app/2198150/Tiny_Glade/?l=schinese)里的拖拽建造玩法。房屋、桥梁和草木都由浏览器在本地生成，游玩时无需登录或调用 AI 服务。
 
-## 开始玩
+## 效果展示
 
-在手机或电脑上，用支持 WebGL 2 的浏览器[打开风起溪湾](https://xiaozilee.github.io/breezebrook/)。手机上用单指建造，双指平移或缩放。
+在[山城](https://xiaozilee.github.io/breezebrook/)里点 **河岸**，找到正对喷泉的木桥。保持视角不动，点右上角的太阳，把时间拨到 **薄暮**。看看桥头的灯影和集市里亮起来的窗户。
 
-第一次打开就是短片里的山城。点上方的 **河岸** 看桥，切到 **石阶** 沿路望向拱门，再依次点 **三翼院** 和 **背面** 看三栋房子的屋顶怎么接在一起。最后去 **灯市** 看窗灯亮起来。镇上的 31 栋房屋和 16 座塔都能继续改。
+| 午后的桥头 | 入夜的桥头 |
+| :---: | :---: |
+| ![午后的木桥、河岸长椅和广场喷泉](docs/images/market-afternoon.jpg) | ![同一视角下桥头的灯光、窗灯和水面倒影](docs/images/market-evening.jpg) |
+| **石阶与拱门** | **坡上的三翼院** |
+| ![红顶街铺和绿顶房屋之间的石阶通向拱门](docs/images/market-steps.jpg) | ![两翼斜接主楼，石阶顺坡弯向院门](docs/images/courtyard.jpg) |
 
-也可以直接从下面的地点开始。每个入口在同一浏览器里单独保存进度。
+点上方的 **石阶** 可以沿坡街望向拱门。再切到 **三翼院** 和 **背面**，从两个方向看屋顶的接缝。
 
-| 直达场景 | 可以试试 |
-| --- | --- |
-| [晴川原野](https://xiaozilee.github.io/breezebrook/#home) | 找一片开阔草地，跟着下面的教程从头造桥。 |
-| [溪桥试建](https://xiaozilee.github.io/breezebrook/#bridge) | 从桥头看木板和栏杆，挪动小路，看看桥怎么变。 |
-| [溪湾镇](https://xiaozilee.github.io/breezebrook/#town) | 在河边选一栋房子，给它加一层，再换个屋顶。 |
-| [溪湾山城](https://xiaozilee.github.io/breezebrook/#hills) | 沿坡街铺一段石阶，把上下两层台地连起来。 |
+### 三笔造一座桥和一道门
 
-**离线玩**　[下载 ZIP](https://github.com/XiaoziLee/breezebrook/archive/refs/heads/master.zip)，解压后用浏览器打开根目录的 `index.html`。程序和场景都在这个文件里，单独复制它就够了。
+看动图里的黄色圆点。**小路拖到河中央时，岸边伸出一段栈桥。** 继续拖到对岸，桥面就会拱起来。最后把整条路向右挪，看看木桥和门洞怎么跟着走。
 
-## 三笔造一座桥和一道门
+![浏览器建造实录，先画河，再拖小路过河，横画石墙开出拱门，最后把小路向右移动](docs/images/bridge-and-gate.webp)
 
 打开[晴川原野](https://xiaozilee.github.io/breezebrook/#home)。如果草场上已有想保留的作品，先从左上角菜单选择 **保存场景文件**。再点 **新空地**，这一步只清空当前草场，影片里的山城会保留。
 
@@ -39,12 +39,10 @@
 2. **小路**　从河下方的草地往上拖，跨过水面后再往前留一段路，松手看木桥。
 3. **围墙**　在对岸横着画一道墙，让小路穿过墙的中段，看看石拱门出现在哪里。
 
-换回 **选取**，拖住路面，把整条小路向旁边挪一点。留意桥头和门洞，它们会一起跟着路移动。
-
-想把桥头变成一条街？用 **房屋** 沿路拖出几块长短不同的地基。选中临街的一栋，把 **立面** 换成 **街铺**。用 **地形 → 台地** 抬高街道尽头的草地，再用 **小路 → 石阶** 从坡脚铺到坡顶。
+换回 **选取**，拖住桥头的土路就能移动整条路。在电脑上按住 `Shift` 可以画直线。[桥和门洞的位置是怎么算出来的？](#一条路如何变成一座桥)
 
 <details>
-<summary>直接试一份三笔存档，改一个坐标把木桥变成栈桥</summary>
+<summary>打开示例存档，改一个坐标把桥变成栈桥</summary>
 
 把下面的内容保存为纯文本文件 `bridge.json`，在游戏左上角菜单选择 **打开场景文件** 导入。
 
@@ -65,6 +63,38 @@
 
 </details>
 
+### 把三栋房子接成一座院子
+
+先用 **房屋** 拉出红顶主楼，再让左右两栋侧楼朝院心转一点。看绿色屋顶碰到主楼时，两片屋面怎样沿斜线接在一起。
+
+![三翼院建造实录，先拉出主楼，再接上左侧绿顶和右侧红顶的两翼](docs/images/build-courtyard.webp)
+
+想试试图里的角度？在[山城](https://xiaozilee.github.io/breezebrook/)点 **三翼院**，依次选中三栋建筑，看底部工具栏里的角度读数。主楼是 0°，左翼是 61°，右翼是 −52°。拖动弧形手柄换个角度，按 **撤销** 就能回到原来的布局。
+
+两段动图都来自浏览器实录。脚本操作了网页里的工具，录制时标出了拖动位置，剪辑时调整了播放速度。
+
+### 短片镜头 · 从河面飞到塔尖
+
+| 河面倒影 | 石拱城门 | 塔尖夕照 |
+| :---: | :---: | :---: |
+| ![贴近水面的木桥与河岸倒影](docs/images/river.jpg) | ![穿过两盏灯之间的石拱门](docs/images/gate.jpg) | ![从蓝色塔尖望向夕阳下的河湾](docs/images/towers.jpg) |
+
+短片《风起溪湾》的航拍镜头用单独编排的 Three.js 相机拍摄。打开[在线试玩](https://xiaozilee.github.io/breezebrook/)，就能在同一座山城里继续建造。按 `H` 或点眼睛图标隐藏界面，给自己的小镇取个景。
+
+## 开始玩
+
+用支持 WebGL 2 的浏览器打开任一场景。手机上单指建造，双指平移或缩放。各入口在同一个浏览器里分别保存进度。
+
+| 直达场景 | 可以试试 |
+| --- | --- |
+| [风起溪湾](https://xiaozilee.github.io/breezebrook/) | 打开图里的山城，点 **灯市** 看全镇亮灯。 |
+| [晴川原野](https://xiaozilee.github.io/breezebrook/#home) | 找一片开阔草地，跟着[三笔教程](#三笔造一座桥和一道门)从头造桥。 |
+| [溪桥试建](https://xiaozilee.github.io/breezebrook/#bridge) | 从桥头看木板和栏杆，挪动小路，看看桥怎么变。 |
+| [溪湾镇](https://xiaozilee.github.io/breezebrook/#town) | 给临河的房屋加一层，把 **立面** 换成 **街铺**。 |
+| [溪湾山城](https://xiaozilee.github.io/breezebrook/#hills) | 用 **地形 → 台地** 抬高草地，再用 **小路 → 石阶** 从坡脚铺到坡顶。 |
+
+**离线玩**　[下载 ZIP](https://github.com/XiaoziLee/breezebrook/archive/refs/heads/master.zip)，解压后用浏览器打开根目录的 `index.html`。程序和场景都在这个文件里，单独复制它就够了。
+
 ## 操作与存档
 
 | 想做什么 | 鼠标和键盘 | 触屏 |
@@ -82,7 +112,7 @@
 
 ## 一条路如何变成一座桥
 
-上面的存档只有水、路、墙三个物件。桥的跨度和门洞的位置都可以从这三笔算出来。
+[三笔教程](#三笔造一座桥和一道门)里的存档只有水、路、墙三个物件。桥的跨度和门洞的位置都可以从这三笔算出来。
 
 1. [编辑器](src/scene.js)把拖动采样点投到地面上。[路径计算](src/layout.js)保留转弯，去掉多余采样点，再用平滑曲线连接控制点。
 2. [桥梁生成](src/bridge.js)沿路寻找进入和离开水面的区间。两端都接岸时，中间的桥面隆起。若终点还在水中，就为伸入水面的那一端铺栈桥。木板和栏杆跟随每一段路的方向。
@@ -113,7 +143,7 @@ npm test
 
 ## English
 
-**Breezebrook** is a small town builder made with AI and Three.js, inspired by [Tiny Glade](https://store.steampowered.com/app/2198150/Tiny_Glade/) by Pounce Light. It runs locally in a WebGL 2 browser, even offline.
+**Breezebrook** is a small town builder made with AI and Three.js, inspired by [Tiny Glade](https://store.steampowered.com/app/2198150/Tiny_Glade/) by Pounce Light. It runs locally in a WebGL 2 browser, even offline. [Watch a path turn into a bridge](#三笔造一座桥和一道门) or [see how the courtyard fits together](#把三栋房子接成一座院子).
 
 [Explore the hill town](https://xiaozilee.github.io/breezebrook/) or [start building in the meadow](https://xiaozilee.github.io/breezebrook/#home) on a phone or computer. Each link has its own save in your browser. To play offline, [download the ZIP](https://github.com/XiaoziLee/breezebrook/archive/refs/heads/master.zip), extract it and open the top-level `index.html`. The interface is in Chinese.
 
