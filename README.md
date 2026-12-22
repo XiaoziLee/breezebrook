@@ -1,8 +1,27 @@
+<p align="center"><strong>简体中文</strong> · <a name="english" href="README.en.md">English</a></p>
+
 <p align="center">
-  <a href="https://xiaozilee.github.io/breezebrook/"><img src="docs/brand/breezebrook.webp" width="152" height="152" alt="风起溪湾的蓝顶石塔、红瓦木屋和溪上小桥"></a>
+  <a href="https://xiaozilee.github.io/breezebrook/"><img src="docs/brand/breezebrook.webp" width="132" height="132" alt="风起溪湾的蓝顶石塔、红瓦木屋和溪上小桥"></a>
 </p>
 
 <h1 align="center">风起溪湾 Breezebrook</h1>
+
+<p align="center">
+  <img src="docs/badges/three.svg" alt="Three.js r187">
+  <img src="docs/badges/webgl.svg" alt="WebGL 2">
+</p>
+
+<p align="center">
+  <img src="docs/badges/javascript.svg" alt="JavaScript">
+  <img src="docs/badges/html.svg" alt="HTML5">
+  <img src="docs/badges/css.svg" alt="CSS">
+  <img src="docs/badges/pages.svg" alt="GitHub Pages">
+</p>
+
+<p align="center">
+  <img src="docs/badges/node.svg" alt="Node.js 24+">
+  <img src="docs/badges/vite.svg" alt="Vite 8.4">
+</p>
 
 <p align="center">画一条小路，过河搭桥，穿墙开门</p>
 
@@ -23,7 +42,7 @@
 </p>
 
 <p align="center">
-  <a href="#开始玩">选场景</a> · <a href="#三笔造一座桥和一道门">学造桥</a> · <a href="#效果展示">逛灯市</a> · <a href="#本地开发">开发</a> · <a href="#english">English</a>
+  <a href="#开始玩">选场景</a> · <a href="#三笔造一座桥和一道门">学造桥</a> · <a href="#效果展示">逛灯市</a> · <a href="#本地开发">开发</a>
 </p>
 
 点开[风起溪湾](https://xiaozilee.github.io/breezebrook/)，先看河岸的木桥，再顺着石阶找到山顶的蓝顶塔。这里的 **31 栋房屋和 16 座塔** 都能改。想从头开始？在[晴川原野](https://xiaozilee.github.io/breezebrook/#home)画出第一条河。
@@ -159,6 +178,8 @@
 
 ## 本地开发
 
+[Three.js 场景](src/world.js) 通过 WebGL 2 渲染山城。[风场](src/wind.js) 让草叶和树冠随同一阵风摆动。[构建脚本](build.mjs) 用 Vite 把 JavaScript、样式和场景数据打包进一个 HTML 文件。
+
 在仓库根目录使用 Node.js 24 或更高版本和 npm。
 
 ```sh
@@ -167,7 +188,7 @@ npm run build
 npm test
 ```
 
-修改 [src/app.html](src/app.html)、[src/style.css](src/style.css) 和 `src/` 下的 JavaScript 模块。[构建脚本](build.mjs)会重新生成根目录的 `index.html`，直接编辑它的改动会在下次构建时被覆盖。
+修改 [src/app.html](src/app.html)、[src/style.css](src/style.css) 和 `src/` 下的 JavaScript 模块。每次构建都会重新生成根目录的 `index.html`，直接编辑它的改动会在下次构建时被覆盖。
 
 测试覆盖道路与围墙相交、斜接屋顶、密集塔群、台阶与地基。极端角度下，多座不同高度的建筑重叠时仍可能出现局部接缝。
 
@@ -177,16 +198,6 @@ npm test
 本站通过 GitHub Pages 发布。`master` 保存源码和构建结果，[`gh-pages`](https://github.com/XiaoziLee/breezebrook/tree/gh-pages) 只放 `index.html` 和 `.nojekyll`。更新试玩版时，将构建并测试过的 `index.html` 同步到 `gh-pages` 根目录即可。
 
 </details>
-
-## English
-
-**Breezebrook** is a small town builder made with AI and Three.js, inspired by [Tiny Glade](https://store.steampowered.com/app/2198150/Tiny_Glade/) by Pounce Light. It runs locally in a WebGL 2 browser, even offline. [Watch a path turn into a bridge](#三笔造一座桥和一道门) or [see how the courtyard fits together](#把三栋房子接成一座院子).
-
-[Explore the hill town](https://xiaozilee.github.io/breezebrook/) or [start building in the meadow](https://xiaozilee.github.io/breezebrook/#home) on a phone or computer. Each link has its own save in your browser. To play offline, [download the ZIP](https://github.com/XiaoziLee/breezebrook/archive/refs/heads/master.zip), extract it and open the top-level `index.html`. The interface is in Chinese.
-
-Choose **新空地** (new clearing), draw a river with **水景** (water) and drag **小路** (path) from bank to bank. Draw a **围墙** (wall) across the path on the far bank. Switch to **选取** (select) and move the path to see the bridge and arch move with it.
-
-Use **保存场景文件** (export) and **打开场景文件** (import) in the top-left menu to move a save between devices.
 
 ---
 
